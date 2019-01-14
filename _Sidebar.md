@@ -1,4 +1,5 @@
 [Getting started](https://github.com/RandomAdversary/Loops/wiki)
+[Code examples](https://github.com/RandomAdversary/Loops/wiki/Code-examples)
 
 Attack Strategy:
 > [Single attack]()
