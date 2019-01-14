@@ -1,0 +1,23 @@
+### Attacking with single algorithm, x times.
+
+The `single` function can be used to create attack with only 1 algorithm.
+Example: Attacking ResNet50, using the sample image from Foolbox.
+```python
+from loops.Attacks import AttackTypes
+from loops.Loops import LoopAttack
+import foolbox
+import keras
+from keras.applications.resnet50 import ResNet50
+
+
+# instantiate model
+keras.backend.set_learning_phase(0)
+kmodel = ResNet50(weights='imagenet')
+
+# get source image and label
+image, _ = foolbox.utils.imagenet_example()
+
+x = 100
+loopAttack = LoopAttack(model=kmodel,bounds=(0,255),loops=x)
+result = loopAttack.single(data=image,attack=AttackTypes.ADefAttack)
+```
