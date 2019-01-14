@@ -2,12 +2,12 @@
 
 [Getting started]()
 
-Strategies
+Attack Strategy:
 > [Default strategy](https://github.com/RandomAdversary/Loops/wiki/Default-strategy)
 
 > [Random]()
 
 > [Best of]()
 
-Utils
+Utils:
 > [Attack groups]()
