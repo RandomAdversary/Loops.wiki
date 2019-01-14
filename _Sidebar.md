@@ -1,8 +1,12 @@
 [Home](https://github.com/RandomAdversary/Loops/wiki)
+[Getting started]()
 
 Strategies
-> Default strategy
+> [Default strategy](https://github.com/RandomAdversary/Loops/wiki/Default-strategy)
 
-> Random
+> [Random]()
 
-> Best of
+> [Best of]()
+
+Utils
+> [Attack groups]()
