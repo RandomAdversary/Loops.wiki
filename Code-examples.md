@@ -53,3 +53,26 @@ x = 100
 loopAttack = LoopAttack(model=kmodel,bounds=(0,255),loops=x)
 result = loopAttack.all(data=image)
 ```
+
+### Attacking with all available algorithms, using the random strategy
+`all_random` is the function that will attack with all available algorithms, using the random strategy.
+
+```python
+from loops.Attacks import AttackTypes
+from loops.Loops import LoopAttack
+import foolbox
+import keras
+from keras.applications.resnet50 import ResNet50
+
+
+# instantiate model
+keras.backend.set_learning_phase(0)
+kmodel = ResNet50(weights='imagenet')
+
+# get source image and label
+image, _ = foolbox.utils.imagenet_example()
+
+x = 100
+loopAttack = LoopAttack(model=kmodel,bounds=(0,255),loops=x)
+result = loopAttack.all_random(data=image)
+```
