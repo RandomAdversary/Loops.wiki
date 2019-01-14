@@ -1,6 +1,7 @@
 ### Attacking with single algorithm, x times.
 
 The `single` function can be used to create attack with only 1 algorithm.
+
 Example: Attacking ResNet50, using the sample image from Foolbox.
 ```python
 from loops.Attacks import AttackTypes
