@@ -35,6 +35,14 @@ from keras.applications.resnet50 import ResNet50
 
 
 # instantiate model
+from loops.Attacks import AttackTypes
+from loops.Loops import LoopAttack
+import foolbox
+import keras
+from keras.applications.resnet50 import ResNet50
+
+
+# instantiate model
 keras.backend.set_learning_phase(0)
 kmodel = ResNet50(weights='imagenet')
 
@@ -43,5 +51,5 @@ image, _ = foolbox.utils.imagenet_example()
 
 x = 100
 loopAttack = LoopAttack(model=kmodel,bounds=(0,255),loops=x)
-result = loopAttack.all(data=image,attack=AttackTypes.ADefAttack)
+result = loopAttack.all(data=image)
 ```
