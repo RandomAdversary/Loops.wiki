@@ -1,6 +1,4 @@
-[Home](https://github.com/RandomAdversary/Loops/wiki)
-
-[Getting started]()
+[Getting started](https://github.com/RandomAdversary/Loops/wiki)
 
 Attack Strategy:
 > [Default strategy](https://github.com/RandomAdversary/Loops/wiki/Default-strategy)
