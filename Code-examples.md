@@ -97,3 +97,41 @@ loopAttack = LoopAttack(model=kmodel, bounds=(0, 255), loops=x)
 result = loopAttack.any_of_random(data=image, attacks=selectedAttacks)
 
 ```
+
+### Attacking with a list of banned/excluded algorithms, using the best of strategy
+
+```python
+from loops.Attacks import AttackTypes
+from loops.Loops import LoopAttack
+import foolbox
+import keras
+from keras.applications.resnet50 import ResNet50
+import numpy as np
+
+
+def mse(imageA, imageB):
+    err = np.sum((imageA.astype("float") - imageB.astype("float")) ** 2)
+    err /= float(imageA.shape[0] * imageA.shape[1])
+    print("Compare result: ", err)
+    return err
+
+
+def compare_examples(result):
+    old = result["input"]
+    adversarial = result["adversarialExample"]
+    return mse(old, adversarial)
+
+
+# instantiate model
+keras.backend.set_learning_phase(0)
+kmodel = ResNet50(weights='imagenet')
+
+# get source image and label
+image, _ = foolbox.utils.imagenet_example()
+
+x = 100
+excludedAttacks = [AttackTypes.BoundaryAttack, AttackTypes.NewtonFoolAttack, AttackTypes.LocalSearchAttack]
+loopAttack = LoopAttack(model=kmodel, bounds=(0, 255), loops=x)
+result = loopAttack.all_except_best_of(data=image, excludedAttacks=excludedAttacks, compare=compare_examples)
+
+```
